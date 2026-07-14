@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family : Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .container {
+            width: 350px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #007bff;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div id="loginForm">
+            <h2>Welcome back</h2>
+            <p>login to your pocket flow account</p>
+
+            <!-- <input type="email" placeholder="email">
+                                        <input type="password" placeholder="password"> 
+
+                                        <button>login</button> -->
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="email" id="email" placeholder="Email">
+            <input type="password"id="password" placeholder="Password">
+
+            <button onclick="login()">Login</button>
+            <p>forgot passworld?</p>
+             <p>Don't have an account?
+                <a onclick="showSignup()">Signup</a>
+            </p>
+        </div>
+        <div id="signupForm" class="hidden">
+            <h2>create account</h2>
+            <p>start managing your accounts with pocket flow</p>
+
+            <input type="full name" id="fullname" placeholder="Full Name*">
+            <input type="phone no" id="phone" placeholder="Phone no*">
+            <input type="email" id="email" placeholder="Email*">
+            <input type="passworld" id="password" placeholder="Password*">
+            <input type="city" id="city" placeholder="City*">
+            <!-- <input type="address" id="address" placeholder="Address*"> -->
+
+            <button onclick="signup()">create account</button>
+            <p>Already have an account?
+                <a onclick="showLogin()">login</a>
+            </p>
+
+        </div>
+
+
+    </div>
+
+    <script>
+function login() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (name === "" || email === "" || password === "") {
+        alert("Please fill all fields.");
+    } else {
+        // Login ke baad website open hogi
+        window.location.href = "https://www.google.com";
+    }
+}
+
+
+
+
+function signup() {
+    let fullname = document.getElementById("fullname").value;
+    let phone = document.getElementById("phone").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let city = document.getElementById("city").value;
+    // let address = document.getElementById("address").value;
+
+    if (
+        fullname === "" ||
+        phone === "" ||
+        email === "" ||
+        password === "" ||
+        city === "" 
+        // address === "" 
+    ) {
+        window.location.href = "https://www.youtube.com/";
+    } else {
+        alert("Please fill all fields.");
+    } ````
+}
+
+
+        function showSignup() {
+            document.getElementById("loginForm").classList.add("hidden");
+            document.getElementById("signupForm").classList.remove("hidden");
+        }
+        function showLogin() {
+            document.getElementById("signupForm").classList.add("hidden");
+            document.getElementById("loginForm").classList.remove("hidden");
+        }
+
+    </script>
+</body>
+
+</html>
